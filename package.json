@@ -1,9 +1,9 @@
 {
-  "name": "@replace-me/fast-uuid",
-  "version": "0.0.0",
+  "name": "@xxvw/rapid-uuid",
+  "version": "0.1.0",
   "private": true,
   "description": "Node.js UUID v4 generator using a buffered CSPRNG and direct ASCII encoding",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -15,7 +15,8 @@
   "files": [
     "dist",
     "README.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "LICENSE"
   ],
   "sideEffects": false,
   "engines": {
