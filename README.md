@@ -52,7 +52,7 @@ Simple comparison with existing UUID generators (lower is better, ns/op):
 | `@lukeed/uuid@2.0.1/secure` `v4()`    | 1 (`@lukeed/csprng`) | Buffered CSPRNG                       |  160.1 |  237.1 |  209.1 |
 | `uuid-random@1.3.2`                   | 0                    | Buffered `node:crypto.randomBytes`    |  179.5 |  256.2 |  230.0 |
 
-Measured with the built `dist/index.js` on 2026-12-17 in macOS arm64 (Apple M5 Max), Node.js 24.24.0. Each value is the median of three fresh-process medians, with 200,000 warm-up iterations and 5 samples of 500,000 operations per process. The workloads are separate: `char` reads the first code unit, `json` serializes `{ id }`, and `utf8` writes into a preallocated 36-byte buffer. These are supplementary local measurements, not a guarantee for other machines; the Linux x64 reference acceptance result and raw data are recorded under `artifacts/bench/<run-id>/`.
+Measured with the built `dist/index.js` on 2026-12-17 in macOS arm64 (Apple M5 Max), Node.js 24.24.0. Each value is the median of three fresh-process medians, with 200,000 warm-up iterations and 5 samples of 500,000 operations per process. The workloads are separate: `char` reads the first code unit, `json` serializes `{ id }`, and `utf8` writes into a preallocated 36-byte buffer. These are supplementary local measurements and are not the Linux x64 reference acceptance result. Run `npm run bench` to record the report and raw data under `artifacts/bench/<run-id>/`.
 
 Run the benchmark locally:
 
