@@ -2,7 +2,7 @@
 
 `@xxvw/rapid-uuid` is a Node.js library for generating UUID v4 strings synchronously. It uses a 65,536-byte CSPRNG pool (4,096 UUIDs), a 256-entry numeric lookup table, a 36-byte ASCII work buffer, and `DataView` writes directly into that buffer.
 
-Current package identity: `@xxvw/rapid-uuid@0.1.0`. The package remains `private: true` and has not been published to npm.
+Current package identity: `@xxvw/rapid-uuid@0.1.0`. The package is ready to publish and has not been published to npm yet.
 
 ## Requirements
 
@@ -84,7 +84,7 @@ Released under the MIT License. See [LICENSE](LICENSE).
 
 Using this package in an application does not require adding a credit line to the product. If you copy, modify, or distribute the library itself or a library based on it, retain the copyright and permission notice from `LICENSE` in your notices or credits.
 
-`npm publish` has not been run. The package remains `private: true`.
+`npm publish` has not been run yet.
 
 ## Contributing
 

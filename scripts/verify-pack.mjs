@@ -248,7 +248,7 @@ try {
   const packageChecks = {
     name: installedPackage.name === packageJson.name,
     version: installedPackage.version === packageJson.version,
-    private: installedPackage.private === true,
+    publishable: installedPackage.private !== true,
     type_module: installedPackage.type === 'module',
     engines: installedPackage.engines?.node === expectedEngines,
     exports_root_only: exportsRootOnly,
