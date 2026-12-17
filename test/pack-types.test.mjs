@@ -46,7 +46,7 @@ test('T-14 packed tarball works in an isolated runtime and TypeScript consumer',
   assert.equal(report.consumer.types.result.publicTypesResolved, true);
   assert.equal(report.consumer.types.result.negativeCasesPassed, 6);
   assert.equal(report.package.name, '@xxvw/rapid-uuid');
-  assert.equal(report.package.version, '0.1.0');
+  assert.equal(report.package.version, '0.1.1');
   assert.equal(report.package.license, 'MIT');
   assert.equal(report.package.runtime_dependencies_zero, true);
 });

@@ -1,8 +1,23 @@
 # @xxvw/rapid-uuid
 
-`@xxvw/rapid-uuid` is a Node.js library for generating UUID v4 strings synchronously. It uses a 65,536-byte CSPRNG pool (4,096 UUIDs), a 256-entry numeric lookup table, a 36-byte ASCII work buffer, and `DataView` writes directly into that buffer.
+[![npm version](https://img.shields.io/npm/v/@xxvw/rapid-uuid.svg)](https://www.npmjs.com/package/@xxvw/rapid-uuid)
+[![npm monthly downloads](https://img.shields.io/npm/dm/@xxvw/rapid-uuid.svg?label=monthly%20downloads)](https://www.npmjs.com/package/@xxvw/rapid-uuid)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Current package identity: `@xxvw/rapid-uuid@0.1.0`. The package is ready to publish and has not been published to npm yet.
+A fast, zero-dependency Node.js library for generating UUID v4 strings synchronously. It uses a 65,536-byte CSPRNG pool (4,096 UUIDs), a 256-entry numeric lookup table, a 36-byte ASCII work buffer, and `DataView` writes directly into that buffer.
+
+## Installation
+
+```sh
+npm install @xxvw/rapid-uuid
+```
+
+Other package managers work as well:
+
+```sh
+pnpm add @xxvw/rapid-uuid
+yarn add @xxvw/rapid-uuid
+```
 
 ## Requirements
 
@@ -17,7 +32,7 @@ Current package identity: `@xxvw/rapid-uuid@0.1.0`. The package is ready to publ
 ```ts
 import { v4 } from '@xxvw/rapid-uuid';
 
-const id: string = v4();
+const id: string = v4(); // e.g. "f47ac10b-58cc-4372-a567-0e02b2c3d479"
 ```
 
 The only public API is the named root export `v4(): string`. It is synchronous and takes no arguments or options. There is no default export, no `fastUUID` alias, and no subpath export.
@@ -46,11 +61,13 @@ Simple comparison with existing UUID generators (lower is better, ns/op):
 
 | Package / API                      | Runtime dependencies | Random source                         | `char` | `json` | `utf8` |
 | ---------------------------------- | -------------------- | ------------------------------------- | -----: | -----: | -----: |
-| `@xxvw/rapid-uuid@0.1.0` `v4()`    | 0                    | Buffered `node:crypto.randomFillSync` |   53.9 |  156.2 |   84.1 |
+| `@xxvw/rapid-uuid@0.1.1` `v4()`    | 0                    | Buffered `node:crypto.randomFillSync` |   53.9 |  156.2 |   84.1 |
 | Node.js `node:crypto.randomUUID()` | Built-in             | Node.js CSPRNG                        |  196.8 |  289.9 |  259.5 |
 | `uuid@14.0.3` `v4()`               | 0                    | Node.js CSPRNG                        |  224.4 |  319.8 |  288.7 |
 | `@lukeed/uuid@2.0.1/secure` `v4()` | 1 (`@lukeed/csprng`) | Buffered CSPRNG                       |  207.3 |  298.3 |  261.9 |
 | `uuid-random@1.3.2`                | 0                    | Buffered `node:crypto.randomBytes`    |  223.8 |  323.0 |  291.2 |
+
+The `@xxvw/rapid-uuid` figures were measured from the v0.1.0 build. Version 0.1.1 ships the same generator implementation and benchmark setup.
 
 Measured with the built `dist/index.js` on 2026-12-17 in the Linux x64 reference environment (GitHub Actions `ubuntu-24.04`, Intel Xeon 6975P-C), Node.js 24.24.0. Each value is the median of three fresh-process medians, with 200,000 warm-up iterations and 5 samples of 500,000 operations per process. The workloads are separate: `char` reads the first code unit, `json` serializes `{ id }`, and `utf8` writes into a preallocated 36-byte buffer. The reference acceptance report recorded `PASS` on GitHub Actions run `50002119871`. Run `npm run bench` to record the report and raw data under `artifacts/bench/<run-id>/`.
 
@@ -83,8 +100,6 @@ Tests and benchmarks run against the built `dist/` output and the actual npm tar
 Released under the MIT License. See [LICENSE](LICENSE).
 
 Using this package in an application does not require adding a credit line to the product. If you copy, modify, or distribute the library itself or a library based on it, retain the copyright and permission notice from `LICENSE` in your notices or credits.
-
-`npm publish` has not been run yet.
 
 ## Contributing
 
