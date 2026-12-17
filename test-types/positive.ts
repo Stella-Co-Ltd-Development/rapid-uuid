@@ -1,4 +1,4 @@
-import { fastUUID } from '@replace-me/fast-uuid';
+import { fastUUID } from '@xxvw/rapid-uuid';
 
 const sample: string = fastUUID();
 const signature: () => string = fastUUID;

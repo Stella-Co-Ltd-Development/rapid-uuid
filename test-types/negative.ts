@@ -1,5 +1,5 @@
 import type { Buffer } from 'node:buffer';
-import { fastUUID } from '@replace-me/fast-uuid';
+import { fastUUID } from '@xxvw/rapid-uuid';
 
 const valid: string = fastUUID();
 
@@ -15,12 +15,12 @@ const pending: Promise<string> = fastUUID();
 const buffer: Buffer = fastUUID();
 
 // @ts-expect-error T-15: the package has no default export.
-import defaultUUID from '@replace-me/fast-uuid';
+import defaultUUID from '@xxvw/rapid-uuid';
 
 // @ts-expect-error T-15: the package has no v4 named export.
-import { v4 } from '@replace-me/fast-uuid';
+import { v4 } from '@xxvw/rapid-uuid';
 
 // @ts-expect-error T-15: the package has no generator subpath export.
-import { fastUUID as subpathUUID } from '@replace-me/fast-uuid/generator';
+import { fastUUID as subpathUUID } from '@xxvw/rapid-uuid/generator';
 
 export { valid, pending, buffer, defaultUUID, v4, subpathUUID };

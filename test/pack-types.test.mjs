@@ -36,15 +36,18 @@ test('T-14 packed tarball works in an isolated runtime and TypeScript consumer',
   assert.equal(report.consumer.runtime.result.onlyRootExport, true);
   assert.equal(report.consumer.runtime.result.uuidValid, true);
   assert.deepEqual(report.consumer.runtime.result.rejectedSubpaths, [
-    '@replace-me/fast-uuid/generator',
-    '@replace-me/fast-uuid/internal',
-    '@replace-me/fast-uuid/dist/index.js',
-    '@replace-me/fast-uuid/package.json',
+    '@xxvw/rapid-uuid/generator',
+    '@xxvw/rapid-uuid/internal',
+    '@xxvw/rapid-uuid/dist/index.js',
+    '@xxvw/rapid-uuid/package.json',
   ]);
   assert.equal(report.consumer.runtime.result.requireRejected, true);
   assert.equal(report.consumer.types.exit_code, 0);
   assert.equal(report.consumer.types.result.publicTypesResolved, true);
   assert.equal(report.consumer.types.result.negativeCasesPassed, 6);
+  assert.equal(report.package.name, '@xxvw/rapid-uuid');
+  assert.equal(report.package.version, '0.1.0');
+  assert.equal(report.package.license, 'MIT');
   assert.equal(report.package.runtime_dependencies_zero, true);
 });
 

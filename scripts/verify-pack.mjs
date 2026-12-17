@@ -17,6 +17,7 @@ const reportPath = join(packArtifactsDir, 'pack-report.json');
 
 const allowedFiles = [
   'CHANGELOG.md',
+  'LICENSE',
   'README.md',
   'dist/generator.d.ts',
   'dist/generator.js',
@@ -258,6 +259,7 @@ try {
       (!packageJson.name.startsWith('@') || scopedModules.length === 1),
     shipped_readme: existsSync(join(installedRoot, 'README.md')),
     shipped_changelog: existsSync(join(installedRoot, 'CHANGELOG.md')),
+    shipped_license: existsSync(join(installedRoot, 'LICENSE')),
     shipped_dist:
       existsSync(join(installedRoot, 'dist', 'index.js')) &&
       existsSync(join(installedRoot, 'dist', 'index.d.ts')) &&
