@@ -46,13 +46,13 @@ Simple comparison with existing UUID generators (lower is better, ns/op):
 
 | Package / API                      | Runtime dependencies | Random source                         | `char` | `json` | `utf8` |
 | ---------------------------------- | -------------------- | ------------------------------------- | -----: | -----: | -----: |
-| `@xxvw/rapid-uuid@0.1.0` `v4()`    | 0                    | Buffered `node:crypto.randomFillSync` |   52.2 |  130.1 |   77.4 |
-| Node.js `node:crypto.randomUUID()` | Built-in             | Node.js CSPRNG                        |  144.7 |  217.1 |  193.2 |
-| `uuid@14.0.3` `v4()`               | 0                    | Node.js CSPRNG                        |  167.3 |  242.2 |  214.7 |
-| `@lukeed/uuid@2.0.1/secure` `v4()` | 1 (`@lukeed/csprng`) | Buffered CSPRNG                       |  158.4 |  240.2 |  211.8 |
-| `uuid-random@1.3.2`                | 0                    | Buffered `node:crypto.randomBytes`    |  179.0 |  250.7 |  227.6 |
+| `@xxvw/rapid-uuid@0.1.0` `v4()`    | 0                    | Buffered `node:crypto.randomFillSync` |   53.9 |  156.2 |   84.1 |
+| Node.js `node:crypto.randomUUID()` | Built-in             | Node.js CSPRNG                        |  196.8 |  289.9 |  259.5 |
+| `uuid@14.0.3` `v4()`               | 0                    | Node.js CSPRNG                        |  224.4 |  319.8 |  288.7 |
+| `@lukeed/uuid@2.0.1/secure` `v4()` | 1 (`@lukeed/csprng`) | Buffered CSPRNG                       |  207.3 |  298.3 |  261.9 |
+| `uuid-random@1.3.2`                | 0                    | Buffered `node:crypto.randomBytes`    |  223.8 |  323.0 |  291.2 |
 
-Measured with the built `dist/index.js` on 2026-12-17 in macOS arm64 (Apple M5 Max), Node.js 24.24.0. Each value is the median of three fresh-process medians, with 200,000 warm-up iterations and 5 samples of 500,000 operations per process. The workloads are separate: `char` reads the first code unit, `json` serializes `{ id }`, and `utf8` writes into a preallocated 36-byte buffer. These are supplementary local measurements and are not the Linux x64 reference acceptance result. Run `npm run bench` to record the report and raw data under `artifacts/bench/<run-id>/`.
+Measured with the built `dist/index.js` on 2026-12-17 in the Linux x64 reference environment (GitHub Actions `ubuntu-24.04`, Intel Xeon 6975P-C), Node.js 24.24.0. Each value is the median of three fresh-process medians, with 200,000 warm-up iterations and 5 samples of 500,000 operations per process. The workloads are separate: `char` reads the first code unit, `json` serializes `{ id }`, and `utf8` writes into a preallocated 36-byte buffer. The reference acceptance report recorded `PASS` on GitHub Actions run `50002119871`. Run `npm run bench` to record the report and raw data under `artifacts/bench/<run-id>/`.
 
 Run the benchmark locally:
 
