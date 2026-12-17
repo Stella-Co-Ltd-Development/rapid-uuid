@@ -2,6 +2,10 @@ node_modules/
 dist/
 artifacts/
 .tmp/
+.DS_Store
 *.tgz
 .env
 .env.*
+
+# Local Japanese development documentation (not tracked)
+docs/dev/*
