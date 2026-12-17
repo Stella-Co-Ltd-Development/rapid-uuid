@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, realpath, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -421,16 +421,34 @@ void subpathUUID;
     0,
     `Type consumer failed\nstdout: ${typeChild.stdout}\nstderr: ${typeChild.stderr}`,
   );
-  const listedP = typeChild.stdout.split(/\r?\n/).map((line) => line.replaceAll('\\', '/'));
-  const installedDist = join(installedRoot, 'dist', 'index.d.ts').replaceAll('\\', '/');
-  const publicTypesResolved = listedP.some((file) => file.endsWith(installedDist));
+  const canonicalPath = async (filePath) => {
+    let resolved = filePath;
+    try {
+      resolved = await realpath(filePath);
+    } catch {
+      // Keep the reported path when it is not directly addressable.
+    }
+    const normalized = resolved.replaceAll('\\', '/');
+    return process.platform === 'win32' ? normalized.toLowerCase() : normalized;
+  };
+  const listedPaths = await Promise.all(
+    typeChild.stdout
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map(canonicalPath),
+  );
+  const installedDistPath = join(installedRoot, 'dist', 'index.d.ts');
+  const installedDist = installedDistPath.replaceAll('\\', '/');
+  const repositoryDistPath = join(root, 'dist', 'index.d.ts');
+  const publicTypesResolved = listedPaths.includes(await canonicalPath(installedDistPath));
   assert.equal(
     publicTypesResolved,
     true,
     'The consumer did not resolve the installed public .d.ts.',
   );
   assert.equal(
-    listedP.some((file) => file.endsWith(join(root, 'dist', 'index.d.ts').replaceAll('\\', '/'))),
+    listedPaths.includes(await canonicalPath(repositoryDistPath)),
     false,
     'The consumer accidentally resolved the repository dist declarations.',
   );
