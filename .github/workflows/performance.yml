@@ -1,0 +1,39 @@
+name: Performance
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fast-uuid-performance
+  cancel-in-progress: false
+
+jobs:
+  performance:
+    name: Reference performance (Linux x64, Node 24.24.0, dedicated runner)
+    runs-on: [self-hosted, linux, x64, fast-uuid-perf]
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # actions/checkout v4.3.1
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # actions/setup-node v4.4.0
+        with:
+          node-version: 24.24.0
+      - name: Install locked dependencies without scripts
+        run: npm ci --ignore-scripts
+      - name: Verify reference environment
+        run: node -e "if (process.platform !== 'linux' || process.arch !== 'x64') throw new Error('Reference runner must be Linux x64')"
+      - name: Build and verify before measuring
+        run: npm run check
+      - name: Run benchmark suite
+        run: npm run bench
+      - name: Upload benchmark artifacts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # actions/upload-artifact v4.6.2
+        with:
+          name: benchmark-artifacts
+          path: artifacts/bench
+          if-no-files-found: warn

@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Quality (Linux x64, Node 24.24.0)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # actions/checkout v4.3.1
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # actions/setup-node v4.4.0
+        with:
+          node-version: 24.24.0
+      - name: Install locked dependencies without scripts
+        run: npm ci --ignore-scripts
+      - name: Run all quality gates
+        run: npm run check
+
+  compatibility-min:
+    name: Compatibility minimum (Linux x64, Node ${{ matrix.node }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22.24.0, 24.24.0, 26.15.0]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # actions/checkout v4.3.1
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # actions/setup-node v4.4.0
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Install locked dependencies without scripts
+        run: npm ci --ignore-scripts
+      - name: Build, test, and verify packed consumer
+        run: npm run build && npm test && npm run verify:pack
+
+  compatibility-current:
+    name: Compatibility latest (Linux x64, Node ${{ matrix.node }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24, 26]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # actions/checkout v4.3.1
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # actions/setup-node v4.4.0
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Install locked dependencies without scripts
+        run: npm ci --ignore-scripts
+      - name: Build, test, and verify packed consumer
+        run: npm run build && npm test && npm run verify:pack
+
+  platform:
+    name: Platform (${{ matrix.os }}, ${{ matrix.arch }}, Node 24.24.0)
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            arch: x64
+          - os: macos-14
+            arch: arm64
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # actions/checkout v4.3.1
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # actions/setup-node v4.4.0
+        with:
+          node-version: 24.24.0
+      - name: Verify runner platform label
+        run: node -e "if (process.arch !== '${{ matrix.arch }}') throw new Error('Expected ${{ matrix.arch }}, got ' + process.arch)"
+      - name: Install locked dependencies without scripts
+        run: npm ci --ignore-scripts
+      - name: Build, test, and verify packed consumer
+        run: npm run build && npm test && npm run verify:pack
