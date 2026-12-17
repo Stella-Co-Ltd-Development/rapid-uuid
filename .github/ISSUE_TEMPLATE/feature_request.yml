@@ -1,0 +1,38 @@
+name: Feature request
+description: Propose a change or addition to @xxvw/rapid-uuid
+title: '[Feature]: '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. Keep the request focused on one use case. Changes to the public API and supported Node.js versions require explicit justification.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What problem would this feature solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the API, behavior, or documentation change you are proposing.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: API and compatibility impact
+      description: Explain any public API, performance, dependency, licensing, or Node.js support implications.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues for the same request.
+          required: true
+        - label: I understand that runtime dependencies and additional public exports are avoided by design.
+          required: true
