@@ -1,1 +1,1 @@
-export { fastUUID } from './generator.js';
+export { fastUUID as v4 } from './generator.js';
