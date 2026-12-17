@@ -1,0 +1,46 @@
+{
+  "purpose": "Synthetic deterministic inputs for encoding tests; not runtime RNG data",
+  "input_byte_order": "hex lists octets in UUID field order",
+  "vectors": [
+    {
+      "name": "all-zero",
+      "input_hex": "00000000000000000000000000000000",
+      "expected_uuid": "00000000-0000-4000-8000-000000000000"
+    },
+    {
+      "name": "all-ff",
+      "input_hex": "ffffffffffffffffffffffffffffffff",
+      "expected_uuid": "ffffffff-ffff-4fff-bfff-ffffffffffff"
+    },
+    {
+      "name": "sequential-00-0f",
+      "input_hex": "000102030405060708090a0b0c0d0e0f",
+      "expected_uuid": "00010203-0405-4607-8809-0a0b0c0d0e0f"
+    },
+    {
+      "name": "sequential-f0-ff",
+      "input_hex": "f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+      "expected_uuid": "f0f1f2f3-f4f5-46f7-b8f9-fafbfcfdfeff"
+    },
+    {
+      "name": "all-7f",
+      "input_hex": "7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f",
+      "expected_uuid": "7f7f7f7f-7f7f-4f7f-bf7f-7f7f7f7f7f7f"
+    },
+    {
+      "name": "all-80",
+      "input_hex": "80808080808080808080808080808080",
+      "expected_uuid": "80808080-8080-4080-8080-808080808080"
+    },
+    {
+      "name": "alternating-00-ff",
+      "input_hex": "00ff00ff00ff00ff00ff00ff00ff00ff",
+      "expected_uuid": "00ff00ff-00ff-40ff-80ff-00ff00ff00ff"
+    },
+    {
+      "name": "alternating-aa-55",
+      "input_hex": "aa55aa55aa55aa55aa55aa55aa55aa55",
+      "expected_uuid": "aa55aa55-aa55-4a55-aa55-aa55aa55aa55"
+    }
+  ]
+}

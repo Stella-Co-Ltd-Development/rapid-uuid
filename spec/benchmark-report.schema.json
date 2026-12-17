@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UUID library benchmark report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec_version",
+    "run_id",
+    "status",
+    "environment",
+    "config",
+    "artifacts",
+    "records",
+    "summary",
+    "acceptance",
+    "notes"
+  ],
+  "properties": {
+    "spec_version": {
+      "const": "1.0.0"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "NOT_RUN",
+        "BLOCKED",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "environment": {
+      "type": "object",
+      "required": [
+        "node",
+        "v8",
+        "openssl",
+        "os",
+        "arch",
+        "cpu"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "node": {
+          "type": "string"
+        },
+        "v8": {
+          "type": "string"
+        },
+        "openssl": {
+          "type": "string"
+        },
+        "os": {
+          "type": "string"
+        },
+        "arch": {
+          "type": "string"
+        },
+        "cpu": {
+          "type": "string"
+        }
+      }
+    },
+    "config": {
+      "type": "object",
+      "required": [
+        "warmup",
+        "iterations",
+        "samples",
+        "processes",
+        "shuffle_seed",
+        "aggregation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "warmup": {
+          "const": 200000
+        },
+        "iterations": {
+          "const": 500000
+        },
+        "samples": {
+          "const": 5
+        },
+        "processes": {
+          "const": 3
+        },
+        "shuffle_seed": {
+          "type": "integer"
+        },
+        "aggregation": {
+          "const": "median_of_process_medians"
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "required": [
+        "source_sha256",
+        "dist_sha256",
+        "lockfile_sha256",
+        "command"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "dist_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "lockfile_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "generator",
+          "workload",
+          "process_index",
+          "samples_ns_per_op",
+          "checksum"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "generator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "workload": {
+            "enum": [
+              "char",
+              "json",
+              "utf8"
+            ]
+          },
+          "process_index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "samples_ns_per_op": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "checksum": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "generator",
+          "workload",
+          "median_ns_per_op",
+          "process_medians_ns"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "generator": {
+            "type": "string"
+          },
+          "workload": {
+            "enum": [
+              "char",
+              "json",
+              "utf8"
+            ]
+          },
+          "median_ns_per_op": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "process_medians_ns": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "required": [
+        "status",
+        "checks"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN",
+            "BLOCKED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "status",
+              "actual",
+              "threshold",
+              "evidence"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "PASS",
+                  "FAIL",
+                  "NOT_RUN",
+                  "BLOCKED",
+                  "NOT_APPLICABLE"
+                ]
+              },
+              "actual": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "threshold": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "evidence": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

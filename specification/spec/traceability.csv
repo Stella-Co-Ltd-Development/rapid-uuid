@@ -1,0 +1,40 @@
+requirement_id,level,requirement,test_ids,gate_id
+R-IMPL-01,MUST,approved/fast-uuid.tsのベンチ済み実装から着手する。旧LUT経由の段階開発や別方式への置換をせず、出力JS同値検査を通す。,T-03 T-04 T-05 T-07,G-06
+R-API-01,MUST,公開APIはrootのnamed export fastUUID(): stringの1つ。同期、引数なし、default exportなし。,T-01 T-15,G-04
+R-API-02,MUST,成功時の値は小文字ASCIIの36文字、8-4-4-4-12形式。version=4、variant=10。,T-02 T-03,G-04
+R-API-03,MUST,オプション、RNG注入、reset、batch、async、Buffer返却、UUIDの他versionを公開しない。,T-01 T-14 T-15,G-07
+R-RNG-01,MUST,本番の乱数源はnode:crypto.randomFillSyncだけとし、弱い乱数へのfallbackを禁止する。,T-18,G-04
+R-RNG-02,MUST,"プールは65,536バイト=4,096 UUID分。1回に未使用の16バイト区間を予約する。",T-07,G-04
+R-RNG-03,MUST,import時は乱数を取得せず、初回と枯渇後だけ全プールを補充する。,T-06 T-07,G-04
+R-RNG-04,MUST,randomFillSyncが成功した後だけcursor=0に戻す。失敗した部分更新領域を使わない。,T-08 T-09,G-04
+R-RNG-05,MUST,乱数源の例外を同じ例外として呼出元へ伝播し、次回は補充を再試行する。,T-08 T-09 T-10,G-04
+R-RNG-06,MUST,同じ補充世代の同じ16バイト区間を成功した2呼出しで再使用しない。補充成功後は物理領域を再利用できる。失敗時に予約区間を捨てるのは許す。,T-07 T-09,G-04
+R-ENC-01,MUST,version/variant以外の入力122ビットを保持し、全ゼロ入力も規定どおり変換する。,T-03 T-04 T-05,G-04
+R-ENC-02,MUST,256要素Uint16Arrayの数値LUT、36バイト出力Buffer、big-endian DataView、latin1文字列化を使用する。,T-03 T-04,G-04
+R-ENC-03,MUST,DataViewへbuffer/byteOffset/byteLengthを渡し、32桁すべてを書き、ハイフンを固定する。,T-02 T-04 T-12,G-04
+R-STATE-01,MUST,プール、cursor、LUT、作業Buffer、DataViewをprivateなモジュール状態とする。,T-01 T-13 T-16,G-07
+R-STATE-02,MUST,返却文字列は後続の生成や補充の影響を受けない。内部で生成済みUUIDを蓄積しない。,T-11 T-16,G-04
+R-STATE-03,MUST,内部状態のglobalThis保存、SharedArrayBuffer共有、workerへの内部Buffer転送を禁止する。,T-13 T-16,G-04
+R-STATE-04,MUST,ライブラリによるログ、通信、ファイル書込み、timer、worker起動、ユーザーcallbackを追加しない。,T-16,G-04
+R-PKG-01,MUST,runtime dependency/peerDependency/optionalDependency/bundledDependencyは0。比較ライブラリは開発用途に限定する。,T-14,G-07
+R-PKG-02,MUST,ESM JSと.d.tsを配布し、利用者へTS loaderやソース実行を要求しない。,T-14 T-15,G-06
+R-PKG-03,MUST,対応Node範囲をproject-policyとenginesとCIで一致させ、指定の全メジャーで互換性を確認する。,T-14,G-08
+R-PKG-04,MUST,exportsはrootのtypes/importだけ。src、内部サブパス、テスト用入口を公開しない。,T-01 T-14 T-15,G-07
+R-PKG-05,MUST,npm packした実物を隔離consumerへ導入して実行・型解決・ファイル一覧を確認する。,T-14 T-15,G-07
+R-PKG-06,MUST,再現可能なビルドとlockfileを用意する。実行時install scriptや外部バイナリ取得を設けない。,T-14 T-16,G-06
+R-CODE-01,MUST,strict/noUncheckedIndexedAccess等の指定TS設定を有効にし、型検査を回避する本番anyやts-ignoreを禁止する。,T-15,G-03
+R-CODE-02,MUST,!はgeneratorの証明済みprivate配列参照だけ。ts-expect-errorは理由付き負の型テストだけ。,T-05 T-15,G-02
+R-CODE-03,MUST,配布する生成経路で毎回Array/Buffer/DataViewを確保せず、16箇所の書込み展開を維持する。,T-16,G-02
+R-CODE-04,MUST,フォーマットと型情報付きlintを自動化する。規則無効化、テストskip、閾値引下げによる見かけの成功を禁止する。,,G-02
+R-TEST-01,MUST,T-01〜T-18を実装する。既知入力、全byte値、ビット保持、補充境界、部分書込後例外を含める。,T-01 T-02 T-03 T-04 T-05 T-06 T-07 T-08 T-09 T-10 T-11 T-12 T-13 T-14 T-15 T-16 T-17 T-18,G-04
+R-TEST-02,MUST,RNGやBufferの差替えはテスト専用の隔離プロセスだけ。製品にテスト用API/環境変数分岐を加えない。,T-08 T-09 T-12,G-04
+R-TEST-03,MUST,テストと性能評価はビルド済み成果物を対象にし、public APIと配布物から検証する。,T-14,G-07
+R-PERF-01,MUST,規定の3 workload、反復数、独立プロセス、消費処理、集計方法で補充と自然なGCを含めて測る。,,G-10
+R-PERF-02,MUST,同一環境でnative/前案/3比較ライブラリを比較し、通常設定と調整設定を区別する。,,G-10
+R-PERF-03,MUST,参照性能環境の相対合格基準を満たす。未達なら未達を記録し、乱数品質や仕様を弱めて達成しない。,,G-10
+R-PERF-04,MUST,生データ、環境、ソースhash、lockfile hash、コマンド、全試行を保存し、過去の参考値を実装の実測として転記しない。,,G-10
+R-DOC-01,MUST,公開READMEにAPI、Node範囲、例外、同期補充、snapshot除外、性能測定条件と再実行方法を記載する。,,G-09
+R-DOC-02,MUST,絶対的な無衝突、全環境最速、暗号鍵/認証トークンとしての適合を保証しない。,,G-09
+R-DOC-03,MUST,要件・テスト・品質ゲートの対応と、PASS/FAIL/NOT_RUN等の証拠を完了報告へ記録する。,,G-09
+R-REL-01,MUST,未確定の正式パッケージ名・ライセンス・公開先は仮値のまま実装可能。無断でユーザーの決定として確定しない。,,G-09
+R-REL-02,MUST,この依頼による作業範囲は実装・検証・ローカル梱包まで。npm publishや外部配布を自動実行しない。,,G-09

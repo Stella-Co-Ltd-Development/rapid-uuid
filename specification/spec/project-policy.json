@@ -1,0 +1,171 @@
+{
+  "spec_version": "1.0.0",
+  "prepared_date_jst": "2026-12-17",
+  "document_language": "ja",
+  "artifact_kind": "implementation_specification_not_a_finished_library",
+  "implementation_basis": {
+    "path": "approved/fast-uuid.ts",
+    "authority": "user_selected_benchmarked_implementation",
+    "start_by_copying_to": "src/generator.ts",
+    "algorithm_reselection_allowed": false,
+    "runtime_equivalence_check": "compare TypeScript-transpiled, comment-free JavaScript against the approved file"
+  },
+  "package_name_placeholder": "@replace-me/fast-uuid",
+  "package_private_until_release_decisions": true,
+  "license_placeholder": "UNLICENSED",
+  "runtime": {
+    "node_engine_range": "^22.24.0 || ^24.24.0 || ^26.15.0",
+    "supported_node_majors": [
+      22,
+      24,
+      26
+    ],
+    "minimum_node_versions": [
+      "22.24.0",
+      "24.24.0",
+      "26.15.0"
+    ],
+    "module_format": "ESM",
+    "typescript_consumer_minimum": "5.9.3",
+    "runtime_dependencies": 0,
+    "runtime_import_allowlist": [
+      "node:buffer",
+      "node:crypto"
+    ],
+    "browser_supported": false,
+    "bun_deno_supported": false
+  },
+  "public_api": {
+    "named_exports": [
+      "fastUUID"
+    ],
+    "signature": "fastUUID(): string",
+    "default_export": false,
+    "subpath_exports": [],
+    "synchronous": true
+  },
+  "algorithm": {
+    "uuid_version": 4,
+    "uuid_bytes": 16,
+    "uuid_characters": 36,
+    "random_bits": 122,
+    "pool_uuids": 4096,
+    "pool_bytes": 65536,
+    "lut_entries": 256,
+    "lut_element_type": "Uint16Array",
+    "output_bytes": 36,
+    "encoding": "latin1",
+    "random_source": "node:crypto.randomFillSync",
+    "lazy_refill": true,
+    "byte_order": "big-endian",
+    "dash_offsets": [
+      8,
+      13,
+      18,
+      23
+    ],
+    "write_offsets": [
+      0,
+      2,
+      4,
+      6,
+      9,
+      11,
+      14,
+      16,
+      19,
+      21,
+      24,
+      26,
+      28,
+      30,
+      32,
+      34
+    ]
+  },
+  "scope_exclusions": [
+    "UUID v1/v3/v5/v6/v7/v8",
+    "browser builds",
+    "dedicated CommonJS builds",
+    "batch/async/binary APIs",
+    "user-provided RNG",
+    "public reset/configuration hooks",
+    "shared mutable entropy pools",
+    "transparent snapshot/checkpoint/VM-clone recovery",
+    "automatic npm publication"
+  ],
+  "performance": {
+    "status": "initial_engineering_acceptance_policy_not_a_user_provided_sla",
+    "reference_os": "linux",
+    "reference_arch": "x64",
+    "reference_node_major": 24,
+    "warmup_per_process": 200000,
+    "iterations_per_sample": 500000,
+    "samples_per_process": 5,
+    "processes_per_generator_per_workload": 3,
+    "aggregate": "median_of_process_medians",
+    "workloads": [
+      "char",
+      "json",
+      "utf8"
+    ],
+    "char_min_speedup_vs_native": 1.2,
+    "char_min_speedup_vs_previous_byte_lut": 1.2,
+    "max_time_ratio_vs_native_json_utf8": 1.05,
+    "max_time_ratio_vs_previous_byte_lut_json_utf8": 1.05,
+    "regression_max_time_ratio_vs_previous_release": 1.05,
+    "reference_report_is_not_acceptance_evidence": true
+  },
+  "build": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "public_entry": "dist/index.js",
+    "declaration_entry": "dist/index.d.ts",
+    "source_entry": "src/index.ts",
+    "generator_source": "src/generator.ts",
+    "source_maps": false,
+    "minify": false,
+    "bundle": false
+  },
+  "validation": {
+    "required_test_ids": [
+      "T-01",
+      "T-02",
+      "T-03",
+      "T-04",
+      "T-05",
+      "T-06",
+      "T-07",
+      "T-08",
+      "T-09",
+      "T-10",
+      "T-11",
+      "T-12",
+      "T-13",
+      "T-14",
+      "T-15",
+      "T-16",
+      "T-17",
+      "T-18"
+    ],
+    "required_gate_ids": [
+      "G-01",
+      "G-02",
+      "G-03",
+      "G-04",
+      "G-05",
+      "G-06",
+      "G-07",
+      "G-08",
+      "G-09",
+      "G-10"
+    ],
+    "statuses": [
+      "PASS",
+      "FAIL",
+      "NOT_RUN",
+      "BLOCKED",
+      "NOT_APPLICABLE"
+    ]
+  }
+}

@@ -1,0 +1,221 @@
+[
+  {
+    "id": "T-01",
+    "name": "公開API",
+    "required": true,
+    "specification": "docs/05-testing.md",
+    "requirement_ids": [
+      "R-API-01",
+      "R-API-03",
+      "R-STATE-01",
+      "R-PKG-04",
+      "R-TEST-01"
+    ]
+  },
+  {
+    "id": "T-02",
+    "name": "正準形式",
+    "required": true,
+    "specification": "docs/05-testing.md",
+    "requirement_ids": [
+      "R-API-02",
+      "R-ENC-03",
+      "R-TEST-01"
+    ]
+  },
+  {
+    "id": "T-03",
+    "name": "既知入力の変換",
+    "required": true,
+    "specification": "docs/05-testing.md",
+    "requirement_ids": [
+      "R-IMPL-01",
+      "R-API-02",
+      "R-ENC-01",
+      "R-ENC-02",
+      "R-TEST-01"
+    ]
+  },
+  {
+    "id": "T-04",
+    "name": "全256バイト値と16位置",
+    "required": true,
+    "specification": "docs/05-testing.md",
+    "requirement_ids": [
+      "R-IMPL-01",
+      "R-ENC-01",
+      "R-ENC-02",
+      "R-ENC-03",
+      "R-TEST-01"
+    ]
+  },
+  {
+    "id": "T-05",
+    "name": "非固定122ビットの保持",
+    "required": true,
+    "specification": "docs/05-testing.md",
+    "requirement_ids": [
+      "R-IMPL-01",
+      "R-ENC-01",
+      "R-CODE-02",
+      "R-TEST-01"
+    ]
+  },
+  {
+    "id": "T-06",
+    "name": "lazy補充",
+    "required": true,
+    "specification": "docs/05-testing.md",
+    "requirement_ids": [
+      "R-RNG-03",
+      "R-TEST-01"
+    ]
+  },
+  {
+    "id": "T-07",
+    "name": "補充境界・区間予約",
+    "required": true,
+    "specification": "docs/05-testing.md",
+    "requirement_ids": [
+      "R-IMPL-01",
+      "R-RNG-02",
+      "R-RNG-03",
+      "R-RNG-06",
+      "R-TEST-01"
+    ]
+  },
+  {
+    "id": "T-08",
+    "name": "初回補充失敗",
+    "required": true,
+    "specification": "docs/05-testing.md",
+    "requirement_ids": [
+      "R-RNG-04",
+      "R-RNG-05",
+      "R-TEST-01",
+      "R-TEST-02"
+    ]
+  },
+  {
+    "id": "T-09",
+    "name": "部分書込後の失敗",
+    "required": true,
+    "specification": "docs/05-testing.md",
+    "requirement_ids": [
+      "R-RNG-04",
+      "R-RNG-05",
+      "R-RNG-06",
+      "R-TEST-01",
+      "R-TEST-02"
+    ]
+  },
+  {
+    "id": "T-10",
+    "name": "例外オブジェクト同一性",
+    "required": true,
+    "specification": "docs/05-testing.md",
+    "requirement_ids": [
+      "R-RNG-05",
+      "R-TEST-01"
+    ]
+  },
+  {
+    "id": "T-11",
+    "name": "返却済み文字列の独立性",
+    "required": true,
+    "specification": "docs/05-testing.md",
+    "requirement_ids": [
+      "R-STATE-02",
+      "R-TEST-01"
+    ]
+  },
+  {
+    "id": "T-12",
+    "name": "非ゼロbyteOffsetとガード領域",
+    "required": true,
+    "specification": "docs/05-testing.md",
+    "requirement_ids": [
+      "R-ENC-03",
+      "R-TEST-01",
+      "R-TEST-02"
+    ]
+  },
+  {
+    "id": "T-13",
+    "name": "worker状態の隔離",
+    "required": true,
+    "specification": "docs/05-testing.md",
+    "requirement_ids": [
+      "R-STATE-01",
+      "R-STATE-03",
+      "R-TEST-01"
+    ]
+  },
+  {
+    "id": "T-14",
+    "name": "npm tarball consumer",
+    "required": true,
+    "specification": "docs/05-testing.md",
+    "requirement_ids": [
+      "R-API-03",
+      "R-PKG-01",
+      "R-PKG-02",
+      "R-PKG-03",
+      "R-PKG-04",
+      "R-PKG-05",
+      "R-PKG-06",
+      "R-TEST-01",
+      "R-TEST-03"
+    ]
+  },
+  {
+    "id": "T-15",
+    "name": "公開型・誤用の拒否",
+    "required": true,
+    "specification": "docs/05-testing.md",
+    "requirement_ids": [
+      "R-API-01",
+      "R-API-03",
+      "R-PKG-02",
+      "R-PKG-04",
+      "R-PKG-05",
+      "R-CODE-01",
+      "R-CODE-02",
+      "R-TEST-01"
+    ]
+  },
+  {
+    "id": "T-16",
+    "name": "禁止副作用",
+    "required": true,
+    "specification": "docs/05-testing.md",
+    "requirement_ids": [
+      "R-STATE-01",
+      "R-STATE-02",
+      "R-STATE-03",
+      "R-STATE-04",
+      "R-PKG-06",
+      "R-CODE-03",
+      "R-TEST-01"
+    ]
+  },
+  {
+    "id": "T-17",
+    "name": "実乱数smoke",
+    "required": true,
+    "specification": "docs/05-testing.md",
+    "requirement_ids": [
+      "R-TEST-01"
+    ]
+  },
+  {
+    "id": "T-18",
+    "name": "禁止RNG・fallback",
+    "required": true,
+    "specification": "docs/05-testing.md",
+    "requirement_ids": [
+      "R-RNG-01",
+      "R-TEST-01"
+    ]
+  }
+]

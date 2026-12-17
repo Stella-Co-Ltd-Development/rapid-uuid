@@ -1,0 +1,23 @@
+{
+  "name": "uuid-v4-comparison",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bench": "node bench.mjs",
+    "verify": "node verify.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@lukeed/uuid": "2.0.1",
+    "uuid": "14.0.3",
+    "uuid-random": "1.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "5.9.3"
+  }
+}

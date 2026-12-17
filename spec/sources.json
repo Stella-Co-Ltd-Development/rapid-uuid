@@ -1,0 +1,121 @@
+[
+  {
+    "id": "S01",
+    "title": "RFC 9562",
+    "url": "https://www.rfc-editor.org/rfc/rfc9562.html",
+    "used_for": "§5.4 UUID v4のビット配置。§6.8–6.9 一意性と乱数。",
+    "checked_date_jst": "2026-12-17"
+  },
+  {
+    "id": "S02",
+    "title": "Node.js Crypto",
+    "url": "https://nodejs.org/api/crypto.html",
+    "used_for": "randomFillSyncとrandomUUID。乱数キャッシュと暗号乱数API。",
+    "checked_date_jst": "2026-12-17"
+  },
+  {
+    "id": "S03",
+    "title": "Node.js Buffer",
+    "url": "https://nodejs.org/api/buffer.html",
+    "used_for": "byteOffset/byteLength、ASCIIとlatin1、toString。",
+    "checked_date_jst": "2026-12-17"
+  },
+  {
+    "id": "S04",
+    "title": "ECMAScript DataView.setUint16",
+    "url": "https://tc39.es/ecma262/multipage/structured-data.html#sec-dataview.prototype.setuint16",
+    "used_for": "littleEndian省略時の扱い。",
+    "checked_date_jst": "2026-12-17"
+  },
+  {
+    "id": "S05",
+    "title": "Node.js Packages",
+    "url": "https://nodejs.org/api/packages.html",
+    "used_for": "type、exports、ESM解決、非公開subpath。",
+    "checked_date_jst": "2026-12-17"
+  },
+  {
+    "id": "S06",
+    "title": "TypeScript TSConfig",
+    "url": "https://www.typescriptlang.org/tsconfig/",
+    "used_for": "strict、noUncheckedIndexedAccess、exactOptionalPropertyTypes等の設定。",
+    "checked_date_jst": "2026-12-17"
+  },
+  {
+    "id": "S07",
+    "title": "Node.js Test runner",
+    "url": "https://nodejs.org/api/test.html",
+    "used_for": "node:test、coverage、プロセスとテストの扱い。",
+    "checked_date_jst": "2026-12-17"
+  },
+  {
+    "id": "S08",
+    "title": "Node.js syncBuiltinESMExports",
+    "url": "https://nodejs.org/api/module.html#modulesyncbuiltinesmexports",
+    "used_for": "組込みモジュールのnamed exportをテストで同期する方法。",
+    "checked_date_jst": "2026-12-17"
+  },
+  {
+    "id": "S09",
+    "title": "npm pack",
+    "url": "https://docs.npmjs.com/cli/v11/commands/npm-pack/",
+    "used_for": "ローカルtarballの作成とJSON出力。",
+    "checked_date_jst": "2026-12-17"
+  },
+  {
+    "id": "S10",
+    "title": "npm package.json",
+    "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-json/",
+    "used_for": "private、files、engines、license、dependencies。",
+    "checked_date_jst": "2026-12-17"
+  },
+  {
+    "id": "S11",
+    "title": "Node.js Releases",
+    "url": "https://nodejs.org/en/about/previous-releases",
+    "used_for": "対応Node系列の選定時に参照。状態は将来変わる。",
+    "checked_date_jst": "2026-12-17"
+  },
+  {
+    "id": "S12",
+    "title": "uuid公式ソース",
+    "url": "https://github.com/uuidjs/uuid/blob/main/src/v4.ts",
+    "used_for": "通常v4のnative委譲。実測版14.0.3の配布コードも確認済み。",
+    "checked_date_jst": "2026-12-17"
+  },
+  {
+    "id": "S13",
+    "title": "@lukeed/uuid公式README",
+    "url": "https://github.com/lukeed/uuid",
+    "used_for": "v2通常入口とsecure入口、乱数プールの区別。",
+    "checked_date_jst": "2026-12-17"
+  },
+  {
+    "id": "S14",
+    "title": "uuid-random公式ソース",
+    "url": "https://github.com/jchook/uuid-random/blob/master/index.js",
+    "used_for": "既定バッファサイズ、利用可能cryptoの選択。",
+    "checked_date_jst": "2026-12-17"
+  },
+  {
+    "id": "S15",
+    "title": "typescript-eslint typed linting",
+    "url": "https://typescript-eslint.io/getting-started/typed-linting/",
+    "used_for": "型情報を使うlint設定。",
+    "checked_date_jst": "2026-12-17"
+  },
+  {
+    "id": "S16",
+    "title": "Node.js Worker threads",
+    "url": "https://nodejs.org/api/worker_threads.html",
+    "used_for": "独立workerと明示的な共有・転送の区別。",
+    "checked_date_jst": "2026-12-17"
+  },
+  {
+    "id": "S17",
+    "title": "Node.js Startup Snapshot",
+    "url": "https://nodejs.org/api/v8.html#startup-snapshot-api",
+    "used_for": "復元時callbackの対象。任意VM復元と同一視しない。",
+    "checked_date_jst": "2026-12-17"
+  }
+]

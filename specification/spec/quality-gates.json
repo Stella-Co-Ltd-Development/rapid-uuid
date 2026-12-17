@@ -1,0 +1,52 @@
+[
+  {
+    "id": "G-01",
+    "title": "依存・環境",
+    "pass_condition": "lockfile付き再導入が成功。対応版、devのみ依存、ツールversionが記録されている。"
+  },
+  {
+    "id": "G-02",
+    "title": "整形・lint",
+    "pass_condition": "format:check/lintが成功、警告0、禁止例外なし。"
+  },
+  {
+    "id": "G-03",
+    "title": "型",
+    "pass_condition": "strict設定でsrcと負の型テストが成功。期待しないany/ignoreなし。"
+  },
+  {
+    "id": "G-04",
+    "title": "動作",
+    "pass_condition": "T-01〜T-18が実行され合格。決定的な入力と部分書込失敗を含む。"
+  },
+  {
+    "id": "G-05",
+    "title": "coverage",
+    "pass_condition": "生成ライブラリの行・分岐・関数100%。意味のあるテストを省略していない。"
+  },
+  {
+    "id": "G-06",
+    "title": "採用コード・build",
+    "pass_condition": "check:approvedが成功。clean build2回でdist hash一致。"
+  },
+  {
+    "id": "G-07",
+    "title": "実tarball",
+    "pass_condition": "実pack内容、隔離consumerの実行と型解決、exports、依存0件が合格。"
+  },
+  {
+    "id": "G-08",
+    "title": "互換性",
+    "pass_condition": "07の必須環境の検証結果が揃う。未実行環境をPASSにしない。"
+  },
+  {
+    "id": "G-09",
+    "title": "文書・証拠",
+    "pass_condition": "利用者READMEと要件追跡、既知制約、未確定事項、完了報告が整合。"
+  },
+  {
+    "id": "G-10",
+    "title": "性能",
+    "pass_condition": "配布コードの新しい実測が06の条件と相対基準を満たし、生データがある。"
+  }
+]

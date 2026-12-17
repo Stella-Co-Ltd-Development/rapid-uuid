@@ -1,0 +1,297 @@
+{
+  "spec_version": "1.0.0",
+  "prepared_date_jst": "2026-12-17",
+  "root_directory": "uuid-library-spec",
+  "file_count_without_manifest_and_checksums": 48,
+  "hash_scope": "All content files except MANIFEST.json and CHECKSUMS.sha256; CHECKSUMS.sha256 additionally covers MANIFEST.json.",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 3526,
+      "sha256": "9f06cdd874e7aa4b8f3fef9c386253ea122090ab31d926c84dad35534c23f942",
+      "role": "documentation"
+    },
+    {
+      "path": "IMPLEMENTATION_PROMPT.md",
+      "bytes": 2279,
+      "sha256": "b82cc5801925582d99cb31c9c8fb6bf85d851a209e58ed579401cbea07c6a43b",
+      "role": "documentation"
+    },
+    {
+      "path": "IMPLEMENTATION_TASKS.md",
+      "bytes": 1196,
+      "sha256": "4854d9a37d0b2a6f49565bc92d112f58b1d962a82d06b02b2eb4cf240d656d7d",
+      "role": "documentation"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5467,
+      "sha256": "7dc8abacb189f1d7d8f32027fce13acd784f80794e07ede05239a5662202b64c",
+      "role": "documentation"
+    },
+    {
+      "path": "VALIDATION.md",
+      "bytes": 2454,
+      "sha256": "7d326d1f9c9b93e1f35dd73e3754640ea1849c3c9710cac17a735150f8359f22",
+      "role": "documentation"
+    },
+    {
+      "path": "approved/IMPLEMENTATION.json",
+      "bytes": 410,
+      "sha256": "7d2a4901dbec3fca7475b945cde8b7dae2a02089914f6b9ba27d01d35cb06417",
+      "role": "approved_implementation"
+    },
+    {
+      "path": "approved/fast-uuid.ts",
+      "bytes": 1961,
+      "sha256": "87ed0bd246d5a1f8094f9a4095725b2eb8c7514fa94abb096b3918f9aac94029",
+      "role": "approved_implementation"
+    },
+    {
+      "path": "docs/01-requirements.md",
+      "bytes": 9195,
+      "sha256": "6e8b82ab4ff8501402190b343ec9278c4f816ceedf10160eb646a30ab750e9b8",
+      "role": "documentation"
+    },
+    {
+      "path": "docs/02-public-api.md",
+      "bytes": 11548,
+      "sha256": "ca9e25c4ee79b73231d7eaf31027a2d2e0144d17f7b7ed70efc42a2337958ed6",
+      "role": "documentation"
+    },
+    {
+      "path": "docs/03-architecture.md",
+      "bytes": 15229,
+      "sha256": "507f70771b0cad78869498bd33b8463126ff3214b09947735bd72a5fefd2a99e",
+      "role": "documentation"
+    },
+    {
+      "path": "docs/04-coding-rules.md",
+      "bytes": 16145,
+      "sha256": "012286337562dd158ef48185f8f636da8929308b0023f6f140029ed2f814ed50",
+      "role": "documentation"
+    },
+    {
+      "path": "docs/05-testing.md",
+      "bytes": 21494,
+      "sha256": "6e6dbe6790877b490b04989e4b556c217c9dff8406dcb14f5076daf8bb00235d",
+      "role": "documentation"
+    },
+    {
+      "path": "docs/06-performance.md",
+      "bytes": 7175,
+      "sha256": "28199d7236ea770072dfcf9c08302be535305f7265e04fffbc34cb50d19b58c7",
+      "role": "documentation"
+    },
+    {
+      "path": "docs/07-packaging-ci.md",
+      "bytes": 7626,
+      "sha256": "c203bcbce571a3c3dd87c49c14429dd743fa7307ebafcedb274e9a872d95d49a",
+      "role": "documentation"
+    },
+    {
+      "path": "docs/08-runtime-safety.md",
+      "bytes": 12968,
+      "sha256": "5f4d0db08b0860f2be80eee893d04184bbeb3a4b366428545d685203cc03b93d",
+      "role": "documentation"
+    },
+    {
+      "path": "docs/09-implementation-plan.md",
+      "bytes": 3337,
+      "sha256": "813c6a1cd0f6d5c7e640183469ac7586a78ce34754d0c7bd81ce304c783151d1",
+      "role": "documentation"
+    },
+    {
+      "path": "docs/10-definition-of-done.md",
+      "bytes": 3706,
+      "sha256": "b547d2115f1749d19349a9d40dc39b04efc8e27fe72a50024dc020ce84a6fffb",
+      "role": "documentation"
+    },
+    {
+      "path": "docs/11-decisions.md",
+      "bytes": 3094,
+      "sha256": "2279976a2df42517abb284a654bf7873779f1aee0304b9709c5b953259cb8151",
+      "role": "documentation"
+    },
+    {
+      "path": "docs/12-evidence-and-sources.md",
+      "bytes": 6032,
+      "sha256": "1a9c359c45e94039fbce945e63a6ff59eec25e4d7744b6c47cc001f065f41e61",
+      "role": "documentation"
+    },
+    {
+      "path": "reference/benchmark/README.md",
+      "bytes": 7594,
+      "sha256": "6cd5fd7657ca37eb22ce7c9d835584f0de17c407ae42dd4130296ea60008b95a",
+      "role": "historical_benchmark_evidence"
+    },
+    {
+      "path": "reference/benchmark/baseline-uuid.ts",
+      "bytes": 915,
+      "sha256": "1ebdfc99edc6c3f97140fb11d07e31ee19c0b7eb82ddd8f210207a7658f0c2e1",
+      "role": "historical_benchmark_evidence"
+    },
+    {
+      "path": "reference/benchmark/bench.mjs",
+      "bytes": 5612,
+      "sha256": "133faf2aad7a8c3d67eda3ab34b54821817e7371e035f9c5159b6c3e1af217b5",
+      "role": "historical_benchmark_evidence"
+    },
+    {
+      "path": "reference/benchmark/fast-uuid.ts",
+      "bytes": 1961,
+      "sha256": "87ed0bd246d5a1f8094f9a4095725b2eb8c7514fa94abb096b3918f9aac94029",
+      "role": "historical_benchmark_evidence"
+    },
+    {
+      "path": "reference/benchmark/package-lock.json",
+      "bytes": 3120,
+      "sha256": "10f38a8154f215bc646bb158bad3c95d3c33a018bc196709261e8bbda64dc0c4",
+      "role": "historical_benchmark_evidence"
+    },
+    {
+      "path": "reference/benchmark/package.json",
+      "bytes": 438,
+      "sha256": "08c3190ffce878391a9edd607270bf06e2155ad8c6332ee73785619d1852771e",
+      "role": "historical_benchmark_evidence"
+    },
+    {
+      "path": "reference/benchmark/results.csv",
+      "bytes": 2928,
+      "sha256": "8ebdac54a3fe61a6a1e454a5cd5584d0cedf5b74ec1d4b0be8f0ec5c584d79e3",
+      "role": "historical_benchmark_evidence"
+    },
+    {
+      "path": "reference/benchmark/results.json",
+      "bytes": 32639,
+      "sha256": "6f07ea8206c6f5110676a95cf730758babc1a485df4b6f059855d70c9d90337d",
+      "role": "historical_benchmark_evidence"
+    },
+    {
+      "path": "reference/benchmark/tsconfig.json",
+      "bytes": 266,
+      "sha256": "1a3a82acb7e06b158e4a19851a191a303996875666f068bb9a124738a8820611",
+      "role": "historical_benchmark_evidence"
+    },
+    {
+      "path": "reference/benchmark/verify.mjs",
+      "bytes": 2301,
+      "sha256": "55af1c48a555e54e3ca2870b53c99463c2e57e4a9f592130a501fec1f9b8f379",
+      "role": "historical_benchmark_evidence"
+    },
+    {
+      "path": "spec/benchmark-report.schema.json",
+      "bytes": 5802,
+      "sha256": "daf746e601d486e38194dd42a4c414936586b4e5fa37a80d1f23540be7ebd1a5",
+      "role": "machine_readable_specification"
+    },
+    {
+      "path": "spec/project-policy.json",
+      "bytes": 3951,
+      "sha256": "748d18c2b702b6273b6bdd227fc831ae0bae69a63978ede608a086bb1f141c2b",
+      "role": "machine_readable_specification"
+    },
+    {
+      "path": "spec/quality-gates.json",
+      "bytes": 1663,
+      "sha256": "cb9e47acc6f19cb390336c9cba8116ff4b404fed7364726e811d1f2d00fd9084",
+      "role": "machine_readable_specification"
+    },
+    {
+      "path": "spec/requirements.json",
+      "bytes": 10432,
+      "sha256": "24f19910a241656948e3a492c85268a695d0dfde38b32c33d89a34e701070ee2",
+      "role": "machine_readable_specification"
+    },
+    {
+      "path": "spec/sources.json",
+      "bytes": 4099,
+      "sha256": "11c440cb0d475fff5a7ace69ae4c2ff3859ec8713ad7ae60994c5e25e22fb1e1",
+      "role": "machine_readable_specification"
+    },
+    {
+      "path": "spec/test-cases.json",
+      "bytes": 4283,
+      "sha256": "9ff1da99ca747981ff0b1fe2f01396efbdecb264f395151490a7dd7d445df1c6",
+      "role": "machine_readable_specification"
+    },
+    {
+      "path": "spec/test-vectors.json",
+      "bytes": 1448,
+      "sha256": "680ff3e7ddf64581720512946a81dd95acf491b221926b6af800f574e768409f",
+      "role": "machine_readable_specification"
+    },
+    {
+      "path": "spec/traceability.csv",
+      "bytes": 5957,
+      "sha256": "42ac33484bd1f47720256ed7faf048ebeb8a31d2141987640a0c6bdb0d55a59e",
+      "role": "machine_readable_specification"
+    },
+    {
+      "path": "templates/completion-report.md",
+      "bytes": 2280,
+      "sha256": "e82f789510fb4cc68c467d13099512f30300687c02877cca0368ddd5c8537325",
+      "role": "implementation_template"
+    },
+    {
+      "path": "templates/project/.editorconfig",
+      "bytes": 147,
+      "sha256": "3a151560c443f6fe8a734313554126e8625ff1ae0642d44115f9bd097b873390",
+      "role": "implementation_template"
+    },
+    {
+      "path": "templates/project/.gitignore",
+      "bytes": 55,
+      "sha256": "39b4472124648742ceee2322afe15bb9d70db52f1fd9f7acfbf6e2fbeecb088d",
+      "role": "implementation_template"
+    },
+    {
+      "path": "templates/project/README-TEMPLATE.md",
+      "bytes": 1753,
+      "sha256": "07af2e0af74cdbfc4434a567bff483efe009193ddc2993d49d99e22e135d8bb0",
+      "role": "implementation_template"
+    },
+    {
+      "path": "templates/project/eslint.config.mjs",
+      "bytes": 3639,
+      "sha256": "c6feb0681b6b7f3e56ee9f31d06c02b3db3c8d15d35beb32625d5a25175bbcf9",
+      "role": "implementation_template"
+    },
+    {
+      "path": "templates/project/package-lock.json",
+      "bytes": 50838,
+      "sha256": "7c2ac97fa5256d850acb21c864ed8d7b6947c80063ed9b2cccf471096cd5ccd9",
+      "role": "implementation_template"
+    },
+    {
+      "path": "templates/project/package.json",
+      "bytes": 1972,
+      "sha256": "5137274cdcd68328a8a11f306af536232d5aa8b18542ace1f5886b91894d0852",
+      "role": "implementation_template"
+    },
+    {
+      "path": "templates/project/prettier.config.mjs",
+      "bytes": 150,
+      "sha256": "337832c521041c5fc4b365c534f90ea5abe6616f0abb923b48ea05e12bc0dc1e",
+      "role": "implementation_template"
+    },
+    {
+      "path": "templates/project/scripts/check-approved.mjs",
+      "bytes": 1462,
+      "sha256": "7968849e9ef5cbf13c6451d9302b591b8e1967bac22e09cd7845fd8186fcaa5a",
+      "role": "implementation_template"
+    },
+    {
+      "path": "templates/project/tsconfig.build.json",
+      "bytes": 371,
+      "sha256": "63858ec985c3a046bcc15952bcf458f44de1b5c587c1ca6eab82abc7ab739d04",
+      "role": "implementation_template"
+    },
+    {
+      "path": "templates/project/tsconfig.json",
+      "bytes": 914,
+      "sha256": "b0575d9da3ffaae7eeb219f3ad01dce9d0b6a306e8729d9ef407ed394eaadc39",
+      "role": "implementation_template"
+    }
+  ]
+}

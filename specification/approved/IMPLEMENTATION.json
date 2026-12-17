@@ -1,0 +1,9 @@
+{
+  "source": "Benchmarked implementation selected by the user in this conversation",
+  "source_node": "v24.24.0",
+  "source_benchmark": "../reference/benchmark/results.json",
+  "file": "fast-uuid.ts",
+  "sha256": "87ed0bd246d5a1f8094f9a4095725b2eb8c7514fa94abb096b3918f9aac94029",
+  "copy_to": "src/generator.ts",
+  "allowed_changes": "Only changes that preserve comment-free TypeScript-emitted JavaScript"
+}
