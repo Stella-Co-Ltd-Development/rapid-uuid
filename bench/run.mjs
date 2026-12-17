@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { cpus, freemem, loadavg, release, totalmem } from 'node:os';
+import { cpus, freemem, hostname, loadavg, release, totalmem } from 'node:os';
 import { performance } from 'node:perf_hooks';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -352,7 +352,7 @@ async function runParent() {
       status,
       actual,
       threshold: definition.threshold,
-      evidence: `candidate ${definition.workload} median ${candidateNs.toFixed(3)} ns/op; ${definition.baseline} median ${baselineNs.toFixed(3)} ns/op; ${definition.kind} = ${definition.kind === 'speedup' ? 'baseline_ns / candidate_ns' : 'candidate_ns / baseline_ns'} = ${actual.toFixed(4)}. Local supplementary measurement; reference environment unavailable.`,
+      evidence: `candidate ${definition.workload} median ${candidateNs.toFixed(3)} ns/op; ${definition.baseline} median ${baselineNs.toFixed(3)} ns/op; ${definition.kind} = ${definition.kind === 'speedup' ? 'baseline_ns / candidate_ns' : 'candidate_ns / baseline_ns'} = ${actual.toFixed(4)}. ${referenceEnvironment ? 'Reference environment measurement.' : 'Local supplementary measurement; reference environment unavailable.'}`,
     });
   }
 
@@ -391,9 +391,28 @@ async function runParent() {
 
   const endedAt = new Date().toISOString();
   const cpuList = cpus();
+  const ciEnvironment =
+    process.env.GITHUB_ACTIONS === 'true'
+      ? {
+          provider: 'github-actions',
+          workflow: process.env.GITHUB_WORKFLOW ?? null,
+          job: process.env.GITHUB_JOB ?? null,
+          run_id: process.env.GITHUB_RUN_ID ?? null,
+          run_attempt: process.env.GITHUB_RUN_ATTEMPT ?? null,
+          sha: process.env.GITHUB_SHA ?? null,
+          runner_name: process.env.RUNNER_NAME ?? null,
+          runner_environment: process.env.RUNNER_ENVIRONMENT ?? null,
+          runner_os: process.env.RUNNER_OS ?? null,
+          runner_arch: process.env.RUNNER_ARCH ?? null,
+          image_os: process.env.ImageOS ?? null,
+          image_version: process.env.ImageVersion ?? null,
+        }
+      : null;
   const notes = [
     `Candidate imported from built dist/index.js; source_sha256, dist_sha256 and lockfile_sha256 are recorded in artifacts.`,
-    `Reference environment for 06 is Linux x64 with Node 24 supported patch; this run executed on ${process.platform} ${release()} ${process.arch} with Node ${process.version}. Results from a non-reference environment are supplementary and cannot turn G-10 into PASS.`,
+    referenceEnvironment
+      ? `Reference environment for 06 is Linux x64 with a supported Node 24 patch; this run executed on ${process.platform} ${release()} ${process.arch} with Node ${process.version}.`
+      : `Reference environment for 06 is Linux x64 with Node 24 supported patch; this run executed on ${process.platform} ${release()} ${process.arch} with Node ${process.version}. Results from a non-reference environment are supplementary and cannot turn G-10 into PASS.`,
     'Each generator and workload ran once per fresh child process, sequentially with no concurrent performance jobs; import, LUT creation, validation and warmup were excluded from timing. Refill and natural GC are included. Forced GC during measurement was not used.',
     'Each sample is elapsed_ms * 1e6 / iterations using performance.now() around the whole iteration loop; the summary uses the median of five samples per process and the median of the three process medians.',
     'The job order was shuffled with the fixed integer seed recorded in config.shuffle_seed; the full order is saved in artifacts.job_order and jobs.json.',
@@ -429,11 +448,13 @@ async function runParent() {
       os: process.platform,
       arch: process.arch,
       cpu: cpuList[0]?.model ?? 'unknown',
+      hostname: hostname(),
       os_release: release(),
       cpu_count: cpuList.length,
       total_memory_bytes: totalmem(),
       free_memory_bytes: freemem(),
       reference_environment_satisfied: referenceEnvironment,
+      ci: ciEnvironment,
     },
     config: {
       warmup: WARMUP,
