@@ -1,1 +1,7 @@
-SKILLS.md
+node_modules/
+dist/
+artifacts/
+.tmp/
+*.tgz
+.env
+.env.*
