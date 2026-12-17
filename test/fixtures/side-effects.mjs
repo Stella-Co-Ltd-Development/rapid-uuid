@@ -174,9 +174,9 @@ const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f
 let windowError = null;
 let generated = 0;
 try {
-  const { fastUUID } = await import('../../dist/index.js');
+  const { v4 } = await import('../../dist/index.js');
   for (let index = 0; index < 4097; index++) {
-    const id = fastUUID();
+    const id = v4();
     if (!UUID_V4.test(id)) {
       throw new Error(`Unexpected UUID during side-effect check: ${id}`);
     }

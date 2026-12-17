@@ -92,9 +92,9 @@ let sentinelSame = false;
 let failedReturned = false;
 
 try {
-  const { fastUUID } = await import('../../dist/index.js');
+  const { v4 } = await import('../../dist/index.js');
   for (let n = 1; n <= 8192; n++) {
-    const actual = fastUUID();
+    const actual = v4();
     if (!UUID_V4.test(actual)) {
       throw new Error(`Invalid UUID at ${String(n)}: ${actual}`);
     }
@@ -114,7 +114,7 @@ try {
   let caught;
   let returned;
   try {
-    returned = fastUUID();
+    returned = v4();
   } catch (error) {
     caught = error;
   }

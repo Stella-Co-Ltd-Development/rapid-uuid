@@ -6,10 +6,10 @@ import { t04Input, t05Base, t05Flip, t05IsFixedBit } from './fixtures/patterns.m
 import { runFixture } from './helpers.mjs';
 
 const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
-const FAST_UUID = api.fastUUID;
+const FAST_UUID = api.v4;
 
-test('T-01 public API exposes only fastUUID and returns a string', () => {
-  assert.deepEqual(Object.keys(api), ['fastUUID']);
+test('T-01 public API exposes only v4 and returns a string', () => {
+  assert.deepEqual(Object.keys(api), ['v4']);
   assert.equal(Object.hasOwn(api, 'default'), false);
   assert.equal(typeof FAST_UUID, 'function');
   assert.equal(typeof FAST_UUID(), 'string');

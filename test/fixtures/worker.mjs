@@ -16,10 +16,10 @@ const restoreRng = installRandomFill((buffer) => {
 
 let output;
 try {
-  const { fastUUID } = await import('../../dist/index.js');
+  const { v4 } = await import('../../dist/index.js');
   const samples = {};
   for (let n = 1; n <= 4097; n++) {
-    const actual = fastUUID();
+    const actual = v4();
     const fillIndex = calls;
     const expected = referenceUUID(fillBlockBytes(workerId * 100 + fillIndex, (n - 1) % 4096));
     assert.equal(actual, expected, `Worker ${String(workerId)} mismatch at ${String(n)}`);

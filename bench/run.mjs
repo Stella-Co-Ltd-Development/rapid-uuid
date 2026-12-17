@@ -36,7 +36,7 @@ function median(values) {
 async function loadGenerator(name) {
   if (name === 'candidate') {
     const api = await import(new URL('../dist/index.js', import.meta.url).href);
-    return api.fastUUID;
+    return api.v4;
   }
   if (name === 'native') {
     const { randomUUID } = await import('node:crypto');

@@ -1,6 +1,6 @@
-import { fastUUID } from '@xxvw/rapid-uuid';
+import { v4 } from '@xxvw/rapid-uuid';
 
-const sample: string = fastUUID();
-const signature: () => string = fastUUID;
+const sample: string = v4();
+const signature: () => string = v4;
 
 export { sample, signature };

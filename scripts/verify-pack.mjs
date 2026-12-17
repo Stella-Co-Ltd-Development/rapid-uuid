@@ -292,9 +292,9 @@ const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f
 const subpaths = ${JSON.stringify(subpaths)};
 const api = await import(${JSON.stringify(packageJson.name)});
 const keys = Object.keys(api);
-const onlyRootExport = keys.length === 1 && keys[0] === 'fastUUID' && !Object.hasOwn(api, 'default');
+const onlyRootExport = keys.length === 1 && keys[0] === 'v4' && !Object.hasOwn(api, 'default');
 assert.equal(onlyRootExport, true);
-const uuid = api.fastUUID();
+const uuid = api.v4();
 const uuidValid = typeof uuid === 'string' && UUID_V4.test(uuid);
 assert.equal(uuidValid, true);
 const rejectedSubpaths = [];
@@ -344,38 +344,38 @@ process.stdout.write(JSON.stringify({ onlyRootExport, uuid, uuidValid, rejectedS
   await mkdir(typesDir, { recursive: true });
   await writeFile(
     join(typesDir, 'positive.ts'),
-    `import { fastUUID } from '${packageJson.name}';\n\nconst id: string = fastUUID();\nconst signature: () => string = fastUUID;\n\nexport { id, signature };\n`,
+    `import { v4 } from '${packageJson.name}';\n\nconst id: string = v4();\nconst signature: () => string = v4;\n\nexport { id, signature };\n`,
   );
   const negativeSource = `import type { Buffer } from 'node:buffer';
-import { fastUUID } from '${packageJson.name}';
+import { v4 } from '${packageJson.name}';
 
-const valid: string = fastUUID();
+const valid: string = v4();
 
 export function rejectsArgument(): void {
-  // @ts-expect-error T-15 consumer: fastUUID accepts no arguments.
-  fastUUID({});
+  // @ts-expect-error T-15 consumer: v4 accepts no arguments.
+  v4({});
 }
 
-// @ts-expect-error T-15 consumer: fastUUID returns a string, not a Promise.
-const pending: Promise<string> = fastUUID();
+// @ts-expect-error T-15 consumer: v4 returns a string, not a Promise.
+const pending: Promise<string> = v4();
 
-// @ts-expect-error T-15 consumer: fastUUID returns a string, not a Buffer.
-const buffer: Buffer = fastUUID();
+// @ts-expect-error T-15 consumer: v4 returns a string, not a Buffer.
+const buffer: Buffer = v4();
 
 // @ts-expect-error T-15 consumer: the package has no default export.
 import defaultUUID from '${packageJson.name}';
 
-// @ts-expect-error T-15 consumer: the package has no v4 named export.
-import { v4 } from '${packageJson.name}';
+// @ts-expect-error T-15 consumer: the package has no fastUUID named export.
+import { fastUUID } from '${packageJson.name}';
 
 // @ts-expect-error T-15 consumer: the package has no generator subpath export.
-import { fastUUID as subpathUUID } from '${packageJson.name}/generator';
+import { v4 as subpathUUID } from '${packageJson.name}/generator';
 
 void valid;
 void pending;
 void buffer;
 void defaultUUID;
-void v4;
+void fastUUID;
 void subpathUUID;
 `;
   await writeFile(join(typesDir, 'negative.ts'), negativeSource);

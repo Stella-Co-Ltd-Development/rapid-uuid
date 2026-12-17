@@ -44,10 +44,10 @@ const restoreRng = installRandomFill((buffer) => {
 
 let output;
 try {
-  const { fastUUID } = await import('../../dist/index.js');
+  const { v4 } = await import('../../dist/index.js');
   const uuids = [];
   for (let index = 0; index < count; index++) {
-    uuids.push(fastUUID());
+    uuids.push(v4());
   }
   output = { uuids, calls, lengths };
 } finally {

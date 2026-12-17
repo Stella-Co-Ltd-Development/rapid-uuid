@@ -18,7 +18,7 @@ const restoreRng = installRandomFill((buffer, offset, size) => {
 let output;
 try {
   if (scenario === 'lazy') {
-    const { fastUUID } = await import('../../dist/index.js');
+    const { v4 } = await import('../../dist/index.js');
     const callsAfterImport = calls;
     const lengths = [];
     fillImpl = (buffer, offset, size) => {
@@ -27,7 +27,7 @@ try {
       assert.equal(size, undefined);
       buffer.set(fillPattern(1));
     };
-    const first = fastUUID();
+    const first = v4();
     output = {
       callsAfterImport,
       callsAfterFirst: calls,
@@ -41,12 +41,12 @@ try {
       lengths.push(buffer.length);
       buffer.set(fillPattern(calls));
     };
-    const { fastUUID } = await import('../../dist/index.js');
+    const { v4 } = await import('../../dist/index.js');
     const counts = new Map([[0, calls]]);
     const samples = [];
     const sampled = new Set([1, 2, 4095, 4096, 4097, 4098, 8191, 8192, 8193]);
     for (let n = 1; n <= 8193; n++) {
-      const actual = fastUUID();
+      const actual = v4();
       const fillIndex = Math.ceil(n / 4096);
       const expected = referenceUUID(fillBlockBytes(fillIndex, (n - 1) % 4096));
       assert.equal(actual, expected, `Boundary output mismatch at generation ${String(n)}`);
@@ -69,18 +69,18 @@ try {
       }
       buffer.set(fillPattern(2));
     };
-    const { fastUUID } = await import('../../dist/index.js');
+    const { v4 } = await import('../../dist/index.js');
     assert.equal(calls, 0);
     let caught;
     let returned;
     try {
-      returned = fastUUID();
+      returned = v4();
     } catch (error) {
       caught = error;
     }
     assert.equal(returned, undefined);
     assert.equal(caught, sentinel);
-    const second = fastUUID();
+    const second = v4();
     output = {
       caughtSame: caught === sentinel,
       calls,
@@ -104,22 +104,22 @@ try {
         buffer.set(fillPattern(3));
       }
     };
-    const { fastUUID } = await import('../../dist/index.js');
+    const { v4 } = await import('../../dist/index.js');
     for (let n = 1; n <= 4096; n++) {
-      assert.equal(fastUUID(), referenceUUID(fillBlockBytes(1, n - 1)));
+      assert.equal(v4(), referenceUUID(fillBlockBytes(1, n - 1)));
     }
     assert.equal(calls, 1);
     let caught;
     let returned;
     try {
-      returned = fastUUID();
+      returned = v4();
     } catch (error) {
       caught = error;
     }
     assert.equal(returned, undefined);
     assert.equal(caught, sentinel);
     assert.equal(calls, 2);
-    const next = fastUUID();
+    const next = v4();
     const expectedNext = referenceUUID(fillBlockBytes(3, 0));
     const staleOld = referenceUUID(fillBlockBytes(1, 0));
     const partialFirst = referenceUUID(fillPattern(99).subarray(0, 16));
@@ -138,11 +138,11 @@ try {
     fillImpl = () => {
       throw sentinel;
     };
-    const { fastUUID } = await import('../../dist/index.js');
+    const { v4 } = await import('../../dist/index.js');
     let caught;
     let returned;
     try {
-      returned = fastUUID();
+      returned = v4();
     } catch (error) {
       caught = error;
     }
@@ -156,11 +156,11 @@ try {
     fillImpl = (buffer) => {
       buffer.set(fillPattern(calls));
     };
-    const { fastUUID } = await import('../../dist/index.js');
+    const { v4 } = await import('../../dist/index.js');
     const saved = [];
     const tracked = new Set([1, 17, 4096, 4097]);
     for (let n = 1; n <= 12290; n++) {
-      const value = fastUUID();
+      const value = v4();
       const fillIndex = Math.ceil(n / 4096);
       assert.equal(value, referenceUUID(fillBlockBytes(fillIndex, (n - 1) % 4096)));
       if (tracked.has(n)) {

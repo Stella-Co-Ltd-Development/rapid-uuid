@@ -29,9 +29,9 @@ Buffer.from = function (...args) {
 
 let output;
 try {
-  const { fastUUID } = await import('../../dist/index.js');
+  const { v4 } = await import('../../dist/index.js');
   const delegation = Buffer.from('delegation-check', 'utf8').toString('utf8');
-  const uuid = fastUUID();
+  const uuid = v4();
   output = {
     templateUses,
     fills,
