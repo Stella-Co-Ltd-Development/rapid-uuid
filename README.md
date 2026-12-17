@@ -15,12 +15,12 @@ Current package identity: `@xxvw/rapid-uuid@0.1.0`. The package remains `private
 ## Usage
 
 ```ts
-import { fastUUID } from '@xxvw/rapid-uuid';
+import { v4 } from '@xxvw/rapid-uuid';
 
-const id: string = fastUUID();
+const id: string = v4();
 ```
 
-The only public API is the named root export `fastUUID(): string`. It is synchronous and takes no arguments or options. There is no default export, no `v4` alias, and no subpath export.
+The only public API is the named root export `v4(): string`. It is synchronous and takes no arguments or options. There is no default export, no `fastUUID` alias, and no subpath export.
 
 On success, it returns a lowercase ASCII 36-character string in `8-4-4-4-12` form with version `4` and variant `8`, `9`, `a`, or `b`. It preserves the 122 random input bits outside the version and variant fields. If all 128 random input bits are zero, it still returns `00000000-0000-4000-8000-000000000000`.
 
@@ -40,17 +40,17 @@ If `randomFillSync` throws, the same exception object is propagated synchronousl
 
 ## Performance
 
-`npm run bench` measures the built `dist/index.js` `fastUUID` export and the same baseline set in separate fresh Node processes. On Linux x64 with a supported Node.js 24 patch, the report records whether the reference performance acceptance criteria pass. On other environments, measurements are saved with the reference acceptance status recorded as `NOT_RUN` (or `BLOCKED` when unstable).
+`npm run bench` measures the built `dist/index.js` `v4` export and the same baseline set in separate fresh Node processes. On Linux x64 with a supported Node.js 24 patch, the report records whether the reference performance acceptance criteria pass. On other environments, measurements are saved with the reference acceptance status recorded as `NOT_RUN` (or `BLOCKED` when unstable).
 
 Simple comparison with existing UUID generators (lower is better, ns/op):
 
-| Package / API                         | Runtime dependencies | Random source                         | `char` | `json` | `utf8` |
-| ------------------------------------- | -------------------- | ------------------------------------- | -----: | -----: | -----: |
-| `@xxvw/rapid-uuid@0.1.0` `fastUUID()` | 0                    | Buffered `node:crypto.randomFillSync` |   51.5 |  130.6 |   78.4 |
-| Node.js `node:crypto.randomUUID()`    | Built-in             | Node.js CSPRNG                        |  142.5 |  218.0 |  194.0 |
-| `uuid@14.0.3` `v4()`                  | 0                    | Node.js CSPRNG                        |  174.3 |  243.9 |  218.1 |
-| `@lukeed/uuid@2.0.1/secure` `v4()`    | 1 (`@lukeed/csprng`) | Buffered CSPRNG                       |  160.1 |  237.1 |  209.1 |
-| `uuid-random@1.3.2`                   | 0                    | Buffered `node:crypto.randomBytes`    |  179.5 |  256.2 |  230.0 |
+| Package / API                      | Runtime dependencies | Random source                         | `char` | `json` | `utf8` |
+| ---------------------------------- | -------------------- | ------------------------------------- | -----: | -----: | -----: |
+| `@xxvw/rapid-uuid@0.1.0` `v4()`    | 0                    | Buffered `node:crypto.randomFillSync` |   51.5 |  130.6 |   78.4 |
+| Node.js `node:crypto.randomUUID()` | Built-in             | Node.js CSPRNG                        |  142.5 |  218.0 |  194.0 |
+| `uuid@14.0.3` `v4()`               | 0                    | Node.js CSPRNG                        |  174.3 |  243.9 |  218.1 |
+| `@lukeed/uuid@2.0.1/secure` `v4()` | 1 (`@lukeed/csprng`) | Buffered CSPRNG                       |  160.1 |  237.1 |  209.1 |
+| `uuid-random@1.3.2`                | 0                    | Buffered `node:crypto.randomBytes`    |  179.5 |  256.2 |  230.0 |
 
 Measured with the built `dist/index.js` on 2026-12-17 in macOS arm64 (Apple M5 Max), Node.js 24.24.0. Each value is the median of three fresh-process medians, with 200,000 warm-up iterations and 5 samples of 500,000 operations per process. The workloads are separate: `char` reads the first code unit, `json` serializes `{ id }`, and `utf8` writes into a preallocated 36-byte buffer. These are supplementary local measurements and are not the Linux x64 reference acceptance result. Run `npm run bench` to record the report and raw data under `artifacts/bench/<run-id>/`.
 

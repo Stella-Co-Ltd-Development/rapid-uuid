@@ -20,7 +20,7 @@ Closes #
 ## Checklist
 
 - [ ] The change is focused and commit messages are in English
-- [ ] Public API remains the root named export `fastUUID(): string`
+- [ ] Public API remains the root named export `v4(): string`
 - [ ] No runtime dependencies or extra package exports were added
 - [ ] `src/generator.ts` remains equivalent to the approved generator
 - [ ] Quality gates and tests were not weakened or skipped

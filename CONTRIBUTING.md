@@ -24,7 +24,7 @@
 - Add or update tests for behavior changes. The type tests and packed-tarball consumer checks must continue to pass.
 - Update `README.md` and `CHANGELOG.md` when public behavior, package identity, supported Node.js versions, or distribution contents change.
 - Preserve the approved generator implementation: `src/generator.ts` must keep producing the same JavaScript as the approved baseline after erased types and comments are removed. Do not edit the approved specification copy or weaken quality gates to make a check pass.
-- Keep the package ESM-only, expose only the root named export `fastUUID(): string`, and do not add runtime dependencies.
+- Keep the package ESM-only, expose only the root named export `v4(): string`, and do not add runtime dependencies.
 - Do not commit `node_modules/`, `dist/`, `artifacts/`, local tarballs, or local documentation under `docs/dev/`.
 - Do not run `npm publish` or change registry credentials as part of a contribution. Releases are handled separately by maintainers.
 - Complete the pull request template and wait for the required checks and review approval before merging.
