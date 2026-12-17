@@ -12,8 +12,8 @@ concurrency:
 
 jobs:
   performance:
-    name: Reference performance (Linux x64, Node 24.24.0, dedicated runner)
-    runs-on: [self-hosted, linux, x64, fast-uuid-perf]
+    name: Reference performance (Linux x64, Node 24.24.0, manual job)
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - name: Check out repository
